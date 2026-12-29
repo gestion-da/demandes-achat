@@ -142,7 +142,9 @@ header button{font-size:15px}.pl{color:var(--ink)}.u{background:var(--soft);bord
 <script>
 {
 let LG={},MOD={}; // sociétés, logos et valeurs proposées : lus dans la base après connexion
-const $=i=>document.getElementById(i),ST=['Brouillon','À signer','Envoyée aux achats','Validée','Commandée','Livrée','Refusée','Annulée'];
+const $=i=>document.getElementById(i),ST=['Brouillon','À signer','Envoyée aux achats','Validée','Commandée','Livrée','Refusée','Annulée','Archivée'];
+// Les demandes ANC viennent de l'ancien fichier : leur vraie date n'est pas connue
+const creee=d=>d.hist?.[0]&&!/^ANC/.test(d.numero||'')?new Date(d.hist[0].d):'';
 const F=['objet','refachat','statut','chantier','code','demandeur','fonction','retour','livraison','obs','notes','cat'];
 // Catégories : mots qui permettent de classer aussi les anciennes demandes
 const CA=[['Badges',/badge|cartes? d.acc|étui|cordon/i],['Licences et abonnements',/licen[cs]e|abonnement|microsoft|google|sage|antivirus|domaine|sauvegarde|logiciel/i],['Téléphonie',/téléphon|telephon|smartphone|\bsim\b|puce/i],['Réseau et internet',/réseau|reseau|switch|routeur|fibre|wi-?fi|points? d.acc|câble/i],['Imprimantes',/imprimante|toner|cartouche|encre|scanner|copieur/i],['Ordinateurs',/ordinateur|\bpc\b|portable|écran|clavier|souris|laptop|\bssd\b/i]];
@@ -200,7 +202,7 @@ $('new').onclick=()=>{if(cur&&dirty)return say("Enregistre d'abord la demande ou
 $('cback').onclick=()=>{$('choix').hidden=true;$('list').hidden=false;say('');list()};
 $('cats').onclick=e=>{const c=e.target.dataset.c;if(!c)return;choisi=c;for(const b of $('cats').children)b.setAttribute('aria-pressed',b.dataset.c===c);$('suite').hidden=false;$('cvide').textContent='Commencer une demande vide';
  const r=docs.filter(d=>catDe(d)===c).sort((a,b)=>(b.maj||0)-(a.maj||0));
- $('anc').innerHTML=r.map(d=>`<div class="hd"><div><b>${esc(d.numero)} · ${esc(d.objet||'Sans objet')}</b><small>${d.hist?.[0]?new Date(d.hist[0].d).toLocaleDateString('fr-FR')+' · ':''}${esc(d.statut)}</small><ul>${(d.lignes||[]).slice(0,6).map(l=>`<li>${esc(l.qte)} × ${esc(l.des)}</li>`).join('')}${d.lignes?.length>6?`<li>et ${d.lignes.length-6} autres articles</li>`:''}</ul></div><button data-i="${esc(d.id)}">Reprendre</button></div>`).join('')||'<p>Aucune ancienne demande dans cette catégorie.</p>'};
+ $('anc').innerHTML=r.map(d=>`<div class="hd"><div><b>${esc(d.numero)} · ${esc(d.objet||'Sans objet')}</b><small>${creee(d)?creee(d).toLocaleDateString('fr-FR')+' · ':''}${esc(d.statut)}</small><ul>${(d.lignes||[]).slice(0,6).map(l=>`<li>${esc(l.qte)} × ${esc(l.des)}</li>`).join('')}${d.lignes?.length>6?`<li>et ${d.lignes.length-6} autres articles</li>`:''}</ul></div><button data-i="${esc(d.id)}">Reprendre</button></div>`).join('')||'<p>Aucune ancienne demande dans cette catégorie.</p>'};
 $('cvide').onclick=()=>{const l=recent(MOD.societe)||{};open_({...vide(),cat:choisi,code:l.code||'',livraison:l.livraison||''},null);$('objet').focus()};
 const copie=d=>({...d,numero:'',refachat:'',retour:'',hist:[],statut:'Brouillon'});
 $('anc').onclick=e=>{const d=docs.find(x=>x.id===e.target.dataset.i);if(d)open_(copie(d),null,'Copie de '+d.numero+' : change les quantités et les articles, puis enregistre.')};
@@ -296,7 +298,7 @@ $('see').onclick=async()=>{const v=++vu;$('pages').replaceChildren();$('dm').tex
 $('reg').onclick=async()=>{
  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Registre des DA',{views:[{state:'frozen',ySplit:1}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
  ws.columns=[['Numéro',15],['Créée le',12],['Société',26],['Objet',50],['Type',12],['Fournisseurs (interne)',34],['Statut',20],['Réf. service achats',20],['Code projet',36],['Total TTC',15]].map(([header,width])=>({header,width}));
- for(const d of [...docs].sort((a,b)=>(a.numero||'').localeCompare(b.numero||'')))ws.addRow([d.numero,d.hist?.[0]?new Date(d.hist[0].d):'',d.societe,d.objet,d.type==='prix'?'Avec prix':'Sans prix',[...new Set((d.lignes||[]).map(l=>l.four).filter(Boolean))].join(', '),d.statut,d.refachat||'',d.code||'',d.type==='prix'?Math.round(tot(d).c):'']);
+ for(const d of [...docs].sort((a,b)=>(a.numero||'').localeCompare(b.numero||'')))ws.addRow([d.numero,creee(d),d.societe,d.objet,d.type==='prix'?'Avec prix':'Sans prix',[...new Set((d.lignes||[]).map(l=>l.four).filter(Boolean))].join(', '),d.statut,d.refachat||'',d.code||'',d.type==='prix'?Math.round(tot(d).c):'']);
  ws.getColumn(2).numFmt='dd/mm/yyyy';ws.getColumn(10).numFmt='#,##0';ws.getColumn(4).alignment=ws.getColumn(6).alignment={wrapText:true,vertical:'top'};
  ws.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF4A2F1B'}}});ws.autoFilter='A1:J1';
  try{await dl.save({filename:'Registre des demandes d\'achat.xlsx',data:new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});say('Registre prêt.')}catch(e){say("Le téléchargement n'a pas abouti.",1)}};
