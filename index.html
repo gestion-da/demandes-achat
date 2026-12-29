@@ -219,7 +219,7 @@ async function excel(d){
 }
 window.daExcel=excel;
 function pdf(d){
- const o=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),px=d.type==='prix',G=LG[d.societe]||Object.values(LG)[0],X=10,W=277,B=200;let y=10;
+ const o=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),px=d.type==='prix',G=LG[d.societe]||Object.values(LG)[0],X=10,W=277,B=200;let y=6;
  const cl=v=>String(v??'').replace(/[\u00a0\u202f\u2009]/g,' ').replace(/[\u2010\u2011]/g,'-').replace(/→/g,'->').replace(/\t/g,' ');
  const nb=v=>cl(Math.round(v).toLocaleString('fr-FR')),lh=z=>z*.42;
  const wrap=(t,w,z,b)=>{o.setFont('helvetica',b?'bold':'normal');o.setFontSize(z);return o.splitTextToSize(cl(t),w-3)};
@@ -241,7 +241,7 @@ function pdf(d){
  let ob=wrap(d.obs||'',W,8.5),first=true;
  do{const need=6+Math.max(12,Math.min(ob.length,6)*lh(8.5)+3);if(y+need>B)page();const m=Math.max(1,Math.floor((B-y-9)/lh(8.5))),part=ob.splice(0,m),H=Math.max(12,part.length*lh(8.5)+3);
   cell(X,W,6,'OBSERVATIONS PARTICULIERES'+(first?'':' (suite)'),{b:1,h:'center',lw:.5});y+=6;cell(X,W,H,part.join('\n'),{lw:.5,top:1});y+=H;first=false}while(ob.length);
- y+=3;if(y+30>B)page();cell(X,131,6,'SIGNATURE DP OU RESPONSABLE N+1',{h:'center'});cell(X+175,102,6,'SIGNATURE DIRECTION',{h:'center'});y+=6;cell(X,131,24,'');cell(X+175,102,24,'');
+ y+=3;if(y+26>B)page();cell(X,131,6,'SIGNATURE DP OU RESPONSABLE N+1',{h:'center'});cell(X+175,102,6,'SIGNATURE DIRECTION',{h:'center'});y+=6;cell(X,131,20,'');cell(X+175,102,20,'');
  const N=o.getNumberOfPages();if(N>1)for(let i=1;i<=N;i++){o.setPage(i);o.setFont('helvetica','normal');o.setFontSize(8);o.setTextColor('#000000');o.text(`${cl(d.numero)}  page ${i} / ${N}`,X+W,206,{align:'right'})}
  return o.output('arraybuffer');
 }
