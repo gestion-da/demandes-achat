@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Demandes d'achat</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%2244%22%20height%3D%2256%22%20rx%3D%227%22%20fill%3D%22%234a2f1b%22/%3E%3Cpath%20d%3D%22M20%2018h24%22%20stroke%3D%22%23eba75c%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22m20%2040%209%209%2016-20%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17120e);--ink:light-dark(#241a12,#f4ece4);--soft:light-dark(#f7f1ea,#241c16);--line:light-dark(#d9cbbb,#4a3b2f);--mut:light-dark(#6b5a4b,#bfae9e);--band:#4a2f1b;--acc:light-dark(#a35a12,#eba75c);--bad:light-dark(#b3261e,#ff9a90)}
@@ -46,17 +47,41 @@ details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}summar
 dialog{width:min(1180px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);padding:0 16px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:rgb(0 0 0/.55)}
 .dh{position:sticky;top:0;background:var(--bg);justify-content:space-between;padding:12px 0;z-index:1}.dh h2{margin:0}#dm{margin:0 0 10px;color:var(--mut);font-size:15px}#pages{overflow-x:auto}#pages canvas{display:block;width:100%;min-width:640px;height:auto;border:1px solid var(--line);margin-bottom:12px;background:#fff}
 .simple .px{display:none}
-#login{max-width:400px;margin:6vh auto 0;display:grid;gap:14px}#login h2{margin:0}#login p{margin:0;color:var(--mut)}#login .e{color:var(--bad)}
+#login{max-width:940px;margin:6vh auto 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}#lf{display:grid;gap:14px}#ill{width:100%;height:auto;display:block}#login h2{margin:0}#login p{margin:0;color:var(--mut)}#login .e{color:var(--bad)}
 header button{font-size:15px}.pl{color:var(--ink)}.u{background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.u small{display:block;color:var(--mut)}#mdp{white-space:pre-wrap;background:var(--soft);border:1px solid var(--acc);border-radius:10px;padding:14px 16px;margin-top:12px}#who{font-size:14px;opacity:.85}
 [hidden]{display:none!important}
-@media(max-width:700px){.l{grid-template-columns:repeat(2,minmax(0,1fr))}.l label{grid-column:1/-1}.l .s,.l .x,.l .tot{grid-column:span 1}h1{font-size:25px}.bar{position:static}}
+@media(max-width:700px){.l{grid-template-columns:repeat(2,minmax(0,1fr))}.l label{grid-column:1/-1}.l .s,.l .x,.l .tot{grid-column:span 1}h1{font-size:25px}.bar{position:static}#login{grid-template-columns:1fr;gap:18px;margin-top:0;max-width:400px}#ill{width:min(230px,62vw);margin:auto}}
 </style></head><body>
 <header><div class="w"><img id="logo" alt="" hidden><h1>Demandes d'achat</h1><div class="row" id="top" hidden><span id="who"></span><button id="gens" class="pl" hidden>Utilisateurs</button><button id="out" class="pl">Se déconnecter</button><button id="new" class="p">Nouvelle demande</button></div></div></header>
 <main class="w">
-<form id="login" hidden><h2 id="lt">Connexion</h2><p id="lp">Entre ton adresse mail et ton mot de passe.</p>
+<form id="login" hidden><svg id="ill" viewBox="0 0 460 410" role="img" aria-label="Une demande d'achat signée, à côté d'un carton de matériel">
+<ellipse cx="236" cy="384" rx="206" ry="14" fill="#4a2f1b" opacity=".14"/>
+<g transform="rotate(-5 160 210)">
+<rect x="52" y="34" width="226" height="316" rx="12" fill="#fffdfa" stroke="#4a2f1b" stroke-width="4"/>
+<path d="M54 46a10 10 0 0 1 10-10h202a10 10 0 0 1 10 10v40H54z" fill="#4a2f1b"/>
+<rect x="72" y="53" width="104" height="14" rx="7" fill="#fff"/><rect x="214" y="53" width="44" height="14" rx="7" fill="#eba75c"/>
+<g fill="none" stroke="#a35a12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="72" y="108" width="22" height="22" rx="5"/><path d="m77 119 5 5 9-11"/><rect x="72" y="146" width="22" height="22" rx="5"/><path d="m77 157 5 5 9-11"/><rect x="72" y="184" width="22" height="22" rx="5"/><path d="m77 195 5 5 9-11"/></g>
+<g fill="#d9cbbb"><rect x="106" y="114" width="92" height="10" rx="5"/><rect x="106" y="152" width="74" height="10" rx="5"/><rect x="106" y="190" width="84" height="10" rx="5"/></g>
+<g fill="#8a6f58"><rect x="220" y="114" width="38" height="10" rx="5"/><rect x="226" y="152" width="32" height="10" rx="5"/><rect x="214" y="190" width="44" height="10" rx="5"/></g>
+<path d="M72 224h186" stroke="#d9cbbb" stroke-width="3"/>
+<path d="M76 308c10-34 24-40 24-22s-14 28-8 28 14-26 22-26-2 22 6 22 12-14 20-14 4 10 26 6" fill="none" stroke="#1f5fa8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 328h104" stroke="#8a6f58" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g stroke="#4a2f1b" stroke-width="4" stroke-linejoin="round">
+<path d="M250 268v-74a10 10 0 0 1 10-10h108a10 10 0 0 1 10 10v74z" fill="#4a2f1b"/><path d="M262 260v-64h104v64z" fill="#a9d0ee" stroke="none"/><path d="m276 240 34-34M292 246l44-44" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<path d="M388 268v-62l34 8v54z" fill="#eba75c"/><circle cx="405" cy="232" r="7" fill="#fff"/><path d="M396 250h18" stroke-linecap="round"/>
+<path d="M228 256h208v116a8 8 0 0 1-8 8H236a8 8 0 0 1-8-8z" fill="#c98645"/>
+<path d="m228 256-22 30h100l26-30z" fill="#e0a364"/><path d="m436 256 18 30h-96l-26-30z" fill="#e0a364"/>
+</g>
+<path d="M332 288v90" stroke="#a96a2f" stroke-width="4"/>
+<g fill="none" stroke="#4a2f1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M378 356v-32m-10 10 10-10 10 10M410 356v-32m-10 10 10-10 10 10"/></g>
+<rect x="250" y="318" width="58" height="40" rx="5" fill="#fffdfa"/><path d="M260 330h38M260 340h38M260 349h22" stroke="#8a6f58" stroke-width="4" stroke-linecap="round"/>
+<circle cx="292" cy="70" r="34" fill="#2e7d4f" stroke="#fffdfa" stroke-width="6"/><path d="m277 71 11 11 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div id="lf"><h2 id="lt">Connexion</h2><p id="lp">Entre ton adresse mail et ton mot de passe.</p>
  <div id="l1" style="display:grid;gap:14px"><label>Adresse mail<input id="email" type="email" autocomplete="username"></label><label>Mot de passe<input id="pass" type="password" autocomplete="current-password"></label></div>
  <div id="l2" style="display:grid;gap:14px" hidden><label>Nouveau mot de passe<input id="n1" type="password" autocomplete="new-password"></label><label>Le même, une deuxième fois<input id="n2" type="password" autocomplete="new-password"></label></div>
- <p id="le" class="e" role="alert"></p><button id="go" class="p">Connexion</button><button id="quit" type="button" hidden>Se déconnecter</button><p id="oubli" style="font-size:14px">Mot de passe oublié ? Demande à l'administrateur de l'application.</p></form>
+ <p id="le" class="e" role="alert"></p><button id="go" class="p">Connexion</button><button id="quit" type="button" hidden>Se déconnecter</button><p id="oubli" style="font-size:14px">Mot de passe oublié ? Demande à l'administrateur de l'application.</p></div></form>
 <p id="msg" role="status"></p>
 <section id="list" hidden><div id="kpi"></div>
  <div class="g"><label>Rechercher<input id="q" type="search" placeholder="Objet, fournisseur, numéro"></label>
