@@ -45,6 +45,7 @@ fieldset{border:0;padding:20px 0 0;margin:0}#kpi{display:flex;flex-wrap:wrap;gap
 .imp{background:var(--soft);border:2px dashed var(--acc);border-radius:10px;padding:16px;margin-top:22px}.imp p{margin:0 0 10px}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font:600 18px Outfit,sans-serif;min-height:44px;padding-top:8px}
 dialog{width:min(1180px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);padding:0 16px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:rgb(0 0 0/.55)}
+.bt{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#241a12);font-weight:600;text-decoration:none}#aide ol{margin:0;padding-left:22px;max-width:65ch}#aide li{margin:0 0 12px}
 .dh{position:sticky;top:0;background:var(--bg);justify-content:space-between;padding:12px 0;z-index:1}.dh h2{margin:0}#dm{margin:0 0 10px;color:var(--mut);font-size:15px}#pages{overflow-x:auto}#pages canvas{display:block;width:100%;min-width:640px;height:auto;border:1px solid var(--line);margin-bottom:12px;background:#fff}
 .simple .px{display:none}
 #login{max-width:940px;margin:6vh auto 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}#lf{display:grid;gap:14px}#ill{width:100%;height:auto;display:block}#login h2{margin:0}#login p{margin:0;color:var(--mut)}#login .e{color:var(--bad)}
@@ -55,7 +56,7 @@ header button{font-size:15px}.pl{color:var(--ink)}.u{background:var(--soft);bord
 [hidden]{display:none!important}
 @media(max-width:700px){.l{grid-template-columns:repeat(2,minmax(0,1fr))}.l label{grid-column:1/-1}.l .s,.l .x,.l .tot{grid-column:span 1}h1{font-size:25px}.bar{position:static}#login{grid-template-columns:1fr;gap:18px;margin-top:0;max-width:400px}#ill{width:min(230px,62vw);margin:auto}}
 </style></head><body>
-<header><div class="w"><img id="logo" alt="" hidden><h1>Demandes d'achat</h1><div class="row" id="top" hidden><span id="who"></span><button id="gens" class="pl" hidden>Utilisateurs</button><button id="out" class="pl">Se déconnecter</button><button id="new" class="p">Nouvelle demande</button></div></div></header>
+<header><div class="w"><img id="logo" alt="" hidden><h1>Demandes d'achat</h1><div class="row" id="top" hidden><span id="who"></span><button id="gens" class="pl" hidden>Utilisateurs</button><button id="aid" class="pl">Aide</button><button id="out" class="pl">Se déconnecter</button><button id="new" class="p">Nouvelle demande</button></div></div></header>
 <main class="w">
 <form id="login" hidden><svg id="ill" viewBox="0 0 460 410" role="img" aria-label="Une demande d'achat signée, à côté d'un carton de matériel">
 <ellipse cx="236" cy="384" rx="206" ry="14" fill="#4a2f1b" opacity=".14"/>
@@ -104,7 +105,7 @@ header button{font-size:15px}.pl{color:var(--ink)}.u{background:var(--soft);bord
  <h2>Ajouter une personne</h2>
  <form id="uf"><div class="g"><label>Nom<input id="unom" required></label><label>Adresse mail<input id="umail" type="email" autocomplete="off" required></label><label>Rôle<select id="urole"><option value="membre">Utilisateur : crée et suit les demandes</option><option value="admin">Administrateur : gère aussi les comptes</option></select></label></div>
  <button id="uadd" class="p" style="margin-top:12px">Créer le compte</button></form>
- <div id="mdp" role="status" hidden></div><div class="row" style="margin-top:10px"><button id="ucopy" hidden>Copier le message</button></div>
+ <div id="mdp" role="status" hidden></div><div class="row" style="margin-top:10px"><a id="umel" class="bt" hidden>Envoyer par mail</a><button id="ucopy" hidden>Copier le message</button></div>
  <h2>Comptes</h2><div id="ulist"></div>
 </section>
 <section id="edit" hidden>
@@ -133,6 +134,7 @@ header button{font-size:15px}.pl{color:var(--ink)}.u{background:var(--soft);bord
  <details><summary>Historique de la demande</summary><ul id="hist"></ul></details>
  <div class="bar row"><button id="save" class="p">Enregistrer</button><button id="see">Aperçu</button><button id="pdf">Télécharger le PDF</button><button id="xl">Télécharger l'Excel</button><button id="mail">Copier le texte du mail</button><button id="dup">Dupliquer</button></div>
 </section></main>
+<dialog id="aide" aria-labelledby="at" style="width:min(720px,calc(100vw - 16px))"><div class="row dh"><h2 id="at">Mode d'emploi</h2><button id="ashut">Fermer</button></div><ol id="al"></ol></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="row dh"><h2 id="dt">Aperçu de la demande</h2><div class="row"><button id="pdf2" class="p">Télécharger le PDF</button><button id="shut">Fermer</button></div></div><p id="dm" role="status"></p><div id="pages"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
@@ -344,8 +346,13 @@ const genMdp=()=>{const l='abcdefghijkmnpqrstuvwxyz',M='ABCDEFGHJKLMNPQRSTUVWXYZ
 async function appel(body){const {data,error}=await SB.functions.invoke('comptes',{body});if(error){let m='';try{m=(await error.context.json()).error}catch(e){}throw Error(m||"L'opération n'a pas abouti. Réessaie.")}return data}
 async function lireComptes(){const {data,error}=await SB.from('da_profils').select('user_id,nom,email,role,actif').order('nom');if(error)return say('Impossible de lire les comptes. Réessaie.',1);comptes=data;
  $('ulist').innerHTML=data.map(u=>`<div class="u"><div><b>${esc(u.nom)}</b><small>${esc(u.email)} · ${u.role==='admin'?'Administrateur':'Utilisateur'}${u.actif?'':' · accès coupé'}</small></div>${u.user_id===uid?'<small>Ton compte</small>':`<div class="row"><button data-a="role" data-u="${esc(u.user_id)}">${u.role==='admin'?'Rendre utilisateur':'Rendre administrateur'}</button><button data-a="mdp" data-u="${esc(u.user_id)}">Nouveau mot de passe</button><button class="${u.actif?'d':''}" data-a="actif" data-u="${esc(u.user_id)}">${u.actif?"Couper l'accès":"Rétablir l'accès"}</button></div>`}</div>`).join('')}
-function donner(nom,email,m){$('mdp').textContent=`Bonjour ${nom},\n\nVoici ton accès à l'application des demandes d'achat :\nAdresse : ${location.origin+location.pathname}\nMail : ${email}\nMot de passe provisoire : ${m}\n\nTu choisiras ton propre mot de passe à la première connexion.`;$('mdp').hidden=$('ucopy').hidden=false}
-const cacher=()=>{$('mdp').textContent='';$('mdp').hidden=$('ucopy').hidden=true};
+// Même mode d'emploi dans le mail et dans l'application
+const TUTO=["Clique sur « Nouvelle demande », puis choisis une catégorie : Ordinateurs, Imprimantes, Badges…","Clique sur « Reprendre » à côté d'une ancienne demande pour la réutiliser, ou sur « Commencer une demande vide ».","Remplis l'objet, les articles et les quantités, puis clique sur « Enregistrer ». Le numéro se donne tout seul.","Clique sur « Télécharger le PDF », imprime-le et fais-le signer. Le fournisseur ne s'imprime pas, sauf si tu coches la case prévue.","Après l'envoi au service achats, ouvre la demande, change son statut, puis enregistre."];
+$('al').innerHTML=TUTO.map(t=>`<li>${esc(t)}</li>`).join('');$('aid').onclick=()=>$('aide').showModal();$('ashut').onclick=()=>$('aide').close();
+function donner(nom,email,m){$('mdp').textContent=`Bonjour ${nom},\n\nVoici ton accès à l'application des demandes d'achat :\nAdresse : ${location.origin+location.pathname}\nMail : ${email}\nMot de passe provisoire : ${m}\n\nTu choisiras ton propre mot de passe à la première connexion.\n\nMode d'emploi :\n${TUTO.map((t,i)=>i+1+'. '+t).join('\n')}`;
+ $('umel').href=`mailto:${encodeURIComponent(email).replace('%40','@')}?subject=${encodeURIComponent("Ton accès à l'application des demandes d'achat")}&body=${encodeURIComponent($('mdp').textContent.replace(/\n/g,'\r\n'))}`;$('mdp').hidden=$('ucopy').hidden=$('umel').hidden=false}
+const cacher=()=>{$('mdp').textContent='';$('umel').removeAttribute('href');$('mdp').hidden=$('ucopy').hidden=$('umel').hidden=true};
+$('umel').onclick=()=>say('Ta messagerie s\'ouvre avec le message prêt : relis-le puis clique sur Envoyer. Si rien ne s\'ouvre, utilise « Copier le message ».');
 $('gens').onclick=async()=>{if(cur){if(dirty)return say("Enregistre d'abord la demande ouverte, ou reviens à la liste.",1);close_()}$('list').hidden=$('choix').hidden=true;$('users').hidden=false;say('');cacher();await lireComptes()};
 const fermer=()=>{cacher();$('users').hidden=true};
 $('uback').onclick=()=>{fermer();$('list').hidden=false;say('');charger()};
