@@ -46,8 +46,9 @@ fieldset{border:0;padding:20px 0 0;margin:0}#kpi{display:flex;flex-wrap:wrap;gap
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font:600 18px Outfit,sans-serif;min-height:44px;padding-top:8px}
 dialog{width:min(1180px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);padding:0 16px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:rgb(0 0 0/.55)}
 .bt{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#241a12);font-weight:600;text-decoration:none}#actl{list-style:none;margin:12px 0;padding:0}#actl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line)}#actl time,#actl small{color:var(--mut);font-size:14px}#actl small{display:block}
+.pj{background:var(--soft);border-radius:10px;padding:12px 16px;margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.pj>div:first-child{flex:1 1 260px;overflow-wrap:anywhere}.pj small{color:var(--mut);font-size:14px}.pj .ck{margin:4px 0 0}.pj .ck span{margin:0;font-size:15px}
 #aide ol{margin:0;padding-left:22px;max-width:65ch}#aide li{margin:0 0 12px}
-.dh{position:sticky;top:0;background:var(--bg);justify-content:space-between;padding:12px 0;z-index:1}.dh h2{margin:0}#dm{margin:0 0 10px;color:var(--mut);font-size:15px}#pages{overflow-x:auto}#pages canvas{display:block;width:100%;min-width:640px;height:auto;border:1px solid var(--line);margin-bottom:12px;background:#fff}
+.dh{position:sticky;top:0;background:var(--bg);justify-content:space-between;padding:12px 0;z-index:1}.dh h2{margin:0}#dm{margin:0 0 10px;color:var(--mut);font-size:15px}#pages{overflow-x:auto}#pages canvas{display:block;width:100%;min-width:640px;height:auto;border:1px solid var(--line);margin-bottom:12px;background:#fff}#pages canvas.po{min-width:0;max-width:820px;margin-inline:auto}
 .simple .px{display:none}
 #login{max-width:940px;margin:6vh auto 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}#lf{display:grid;gap:14px}#ill{width:100%;height:auto;display:block}#login h2{margin:0}#login p{margin:0;color:var(--mut)}#login .e{color:var(--bad)}
 header button{font-size:15px}.pl{color:var(--ink)}.u{background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.u small{display:block;color:var(--mut)}#mdp{white-space:pre-wrap;background:var(--soft);border:1px solid var(--acc);border-radius:10px;padding:14px 16px;margin-top:12px}#who{font-size:14px;opacity:.85}
@@ -135,6 +136,9 @@ header button{font-size:15px}.pl{color:var(--ink)}.u{background:var(--soft);bord
  <div class="sum px" aria-live="polite"><span>Total HT<strong id="ht"></strong></span><span>TVA<strong id="tva"></strong></span><span>Total TTC<strong id="ttc"></strong></span></div>
  <h2>Observations particulières</h2><textarea id="obs" rows="4" aria-label="Observations particulières"></textarea>
  <label style="margin-top:12px">Notes internes, jamais imprimées (devis, fournisseurs, prix à confirmer)<textarea id="notes" rows="3"></textarea></label>
+ <h2>Factures et devis joints</h2><div id="pieces"></div>
+ <input id="pf" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple hidden>
+ <div class="row" style="margin-top:10px"><button id="pajout">Joindre une facture ou un devis</button><small style="color:var(--mut)">PDF ou photo. Les pages s'impriment en portrait, à la suite de la demande.</small></div>
  <details><summary>Autres informations (code projet, chantier, livraison)</summary> <div class="g" style="margin-top:12px">
  <label>Référence du service achats<input id="refachat" placeholder="Numéro Sage ou CBS, si reçu"></label>
  <label>Nom du chantier<input id="chantier"></label>
@@ -169,7 +173,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const n=v=>{const x=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));return isFinite(x)?x:0};
 const f=v=>Math.round(v).toLocaleString('fr-FR')+' F';
 const tot=d=>{let h=0,t=0;for(const l of d.lignes||[]){const x=n(l.qte)*n(l.pu);h+=x;t+=x*n(l.tva)/100}return{h,t,c:h+t}};
-const vide=()=>({type:'simple',societe:Object.keys(LG)[0]||'',objet:'',numero:'',refachat:'',hist:[],statut:'Brouillon',chantier:'',code:'',demandeur:'',fonction:'',retour:'',livraison:'',obs:'',notes:'',cat:'',fourn:false,lignes:[{des:'',spec:'',four:'',qte:'1',unite:'u',pu:'',tva:'18'}],...MOD});
+const vide=()=>({type:'simple',societe:Object.keys(LG)[0]||'',objet:'',numero:'',refachat:'',hist:[],statut:'Brouillon',chantier:'',code:'',demandeur:'',fonction:'',retour:'',livraison:'',obs:'',notes:'',cat:'',fourn:false,pieces:[],lignes:[{des:'',spec:'',four:'',qte:'1',unite:'u',pu:'',tva:'18'}],...MOD});
 // Clé publique : les droits sont contrôlés par la base, pas par cette page
 const SB=supabase.createClient('https://kfvewqkundermwuolbnk.supabase.co','sb_publishable_JzS1PtkQn6X7RAWsuPYhPg_jbzoioMC',{auth:{persistSession:true,autoRefreshToken:true,storageKey:'demandes_achat_session'}});
 let moi='',ver=0,cle='';
@@ -189,7 +193,7 @@ function lines(){
  return `<div class="l">${t('des','Désignation','','list="arts" autocomplete="off"')}${t('spec','Spécifications techniques')}${t('four','Fournisseur (pour toi)')}${t('qte','Quantité','s','inputmode="decimal"')}${t('unite','Unité','s')}${t('pu','Prix unitaire HT','s px','inputmode="decimal"')}${t('tva','TVA %','s px','inputmode="decimal"')}<div class="tot px" id="t${i}"></div><button class="x d" data-r="${i}">Retirer</button></div>`}).join('');sums();
 }
 function sums(){cur.lignes.forEach((l,i)=>{$('t'+i).textContent=f(n(l.qte)*n(l.pu))});const t=tot(cur);$('ht').textContent=f(t.h);$('tva').textContent=f(t.t);$('ttc').textContent=f(t.c)}
-function open_(d,i,m=''){cur=JSON.parse(JSON.stringify({...vide(),...d,cat:catDe(d)}));$('choix').hidden=true;$('fourn').checked=!!cur.fourn;connus();delete cur.id;id=i;dirty=!i;F.forEach(k=>$(k).value=cur[k]??'');look();lines();ver=(docs.find(x=>x.id===i)||{}).version||0;cle=i||crypto.randomUUID();delete cur.version;$('list').hidden=true;$('edit').hidden=false;$('dup').hidden=!i;meta();reset();say(m);scrollTo(0,0)}
+function open_(d,i,m=''){cur=JSON.parse(JSON.stringify({...vide(),...d,cat:catDe(d)}));$('choix').hidden=true;$('fourn').checked=!!cur.fourn;pieces();connus();delete cur.id;id=i;dirty=!i;F.forEach(k=>$(k).value=cur[k]??'');look();lines();ver=(docs.find(x=>x.id===i)||{}).version||0;cle=i||crypto.randomUUID();delete cur.version;$('list').hidden=true;$('edit').hidden=false;$('dup').hidden=!i;meta();reset();say(m);scrollTo(0,0)}
 function meta(){$('num').textContent=cur.numero||'Numéro donné à l\'enregistrement';$('hist').innerHTML=(cur.hist||[]).slice().reverse().map(h=>`<li>${new Date(h.d).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})} : ${esc(h.t)}${h.p?' ('+esc(h.p)+')':''}</li>`).join('')||'<li>Rien pour le moment.</li>'}
 function look(){$('ty-'+cur.type).checked=true;$('edit').className=cur.type==='simple'?'simple':'';for(const r of document.querySelectorAll('[name=soc]'))r.checked=r.value===cur.societe}
 $('lo').onchange=e=>{cur.societe=e.target.value;dirty=true;if(!id){const l=recent(cur.societe);if(l)for(const k of['code','chantier','demandeur','livraison'])$(k).value=cur[k]=l[k]||''}};
@@ -218,7 +222,7 @@ $('cats').onclick=e=>{const c=e.target.dataset.c;if(!c)return;choisi=c;for(const
  const r=docs.filter(d=>catDe(d)===c).sort((a,b)=>(b.maj||0)-(a.maj||0));
  $('anc').innerHTML=r.map(d=>`<div class="hd"><div><b>${esc(d.numero)} · ${esc(d.objet||'Sans objet')}</b><small>${creee(d)?creee(d).toLocaleDateString('fr-FR')+' · ':''}${esc(d.statut)}</small><ul>${(d.lignes||[]).slice(0,6).map(l=>`<li>${esc(l.qte)} × ${esc(l.des)}</li>`).join('')}${d.lignes?.length>6?`<li>et ${d.lignes.length-6} autres articles</li>`:''}</ul></div><button data-i="${esc(d.id)}">Reprendre</button></div>`).join('')||'<p>Aucune ancienne demande dans cette catégorie.</p>'};
 $('cvide').onclick=()=>{const l=recent(MOD.societe)||{};open_({...vide(),cat:choisi,code:l.code||'',livraison:l.livraison||''},null);$('objet').focus()};
-const copie=d=>({...d,numero:'',refachat:'',retour:'',hist:[],statut:'Brouillon'});
+const copie=d=>({...d,pieces:[],numero:'',refachat:'',retour:'',hist:[],statut:'Brouillon'});
 $('anc').onclick=e=>{const d=docs.find(x=>x.id===e.target.dataset.i);if(d)open_(copie(d),null,'Copie de '+d.numero+' : change les quantités et les articles, puis enregistre.')};
 $('back').onclick=()=>{if(dirty&&arm!==1){reset();arm=1;$('back').textContent='Quitter sans enregistrer';return say("Cette demande n'est pas enregistrée.",1)}close_()};
 $('dup').onclick=()=>{if(dirty)return say("Enregistre d'abord tes modifications.",1);open_(copie(cur),null,'Copie prête : modifie-la puis enregistre.')};
@@ -295,20 +299,56 @@ function pdf(d){
  return o.output('arraybuffer');
 }
 const nom=x=>`${cur.numero}${cur.type==='prix'?' avec prix':''} - ${cur.societe} - ${(cur.objet||'demande').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,70).trim()}.${x}`;
+// Factures et devis joints. À l'import, chaque document devient un PDF en pages portrait : une page déjà en
+// portrait est gardée telle quelle, une page en paysage, protégée ou une photo est posée sur une feuille A4 portrait.
+const A4=[595.28,841.89],PJ=new Map();let lib;
+const pdfLib=()=>lib||=new Promise((ok,ko)=>{const x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';x.onload=()=>ok(window.PDFLib);x.onerror=()=>{lib=null;x.remove();ko(Error('Le module PDF ne se charge pas. Vérifie ta connexion.'))};document.head.append(x)});
+const jpg=c=>new Promise((ok,ko)=>c.toBlob(b=>b?ok(b.arrayBuffer()):ko(Error('Image illisible.')),'image/jpeg',.88));
+async function feuille(out,canvas){const im=await out.embedJpg(await jpg(canvas)),p=out.addPage(A4),k=Math.min((A4[0]-40)/im.width,(A4[1]-40)/im.height),w=im.width*k,h=im.height*k;p.drawImage(im,{x:(A4[0]-w)/2,y:A4[1]-20-h,width:w,height:h})}
+async function portrait(file){
+ const {PDFDocument}=await pdfLib(),out=await PDFDocument.create(),c=document.createElement('canvas'),g=c.getContext('2d');
+ if(file.type.startsWith('image/')){let im;try{im=await createImageBitmap(file)}catch(e){throw Error('Cette image ne peut pas être lue.')}const k=Math.min(1,2200/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);await feuille(out,c)}
+ else{const data=await file.arrayBuffer();let src=null,vu;try{src=await PDFDocument.load(data)}catch(e){}
+  try{vu=await pdfjsLib.getDocument({data:data.slice(0)}).promise}catch(e){throw Error(e.name==='PasswordException'?'Ce PDF demande un mot de passe. Enregistre-le sans mot de passe, puis réessaie.':'Ce PDF ne peut pas être lu.')}
+  if(vu.numPages>40)throw Error('Ce PDF dépasse 40 pages. Garde seulement les pages utiles.');
+  for(let i=1;i<=vu.numPages;i++){const p=await vu.getPage(i),V=p.getViewport({scale:1});
+   if(src&&V.height>=V.width){const [x]=await out.copyPages(src,[i-1]);out.addPage(x);continue}
+   const W=p.getViewport({scale:2200/Math.max(V.width,V.height)});c.width=W.width;c.height=W.height;await p.render({canvasContext:g,viewport:W}).promise;await feuille(out,c)}}
+ const b=await out.save();if(b.length>15e6)throw Error('Ce document est trop lourd.');return{b,pages:out.getPageCount()}}
+async function lirePiece(p){if(!PJ.has(p.id)){const {data,error}=await SB.storage.from('da-pieces').download(p.id);if(error)throw Error(`Le document « ${p.nom} » n'a pas pu être chargé. Réessaie.`);PJ.set(p.id,new Uint8Array(await data.arrayBuffer()))}return PJ.get(p.id).slice()}
+async function complet(d){const L=(d.pieces||[]).filter(p=>p.impr),da=pdf(d);if(!L.length)return da;
+ const {PDFDocument}=await pdfLib(),out=await PDFDocument.load(da);for(const p of L){const s=await PDFDocument.load(await lirePiece(p));for(const x of await out.copyPages(s,s.getPageIndices()))out.addPage(x)}return out.save()}
+function pieces(){$('pieces').innerHTML=(cur.pieces||[]).map((p,i)=>`<div class="pj"><div><b>${esc(p.nom)}</b> <small>${p.pages} page${p.pages>1?'s':''}</small><label class="ck"><input type="checkbox" data-pi="${i}" ${p.impr?'checked':''}><span>Imprimer à la suite de la demande</span></label></div><div class="row"><button data-pv="${i}">Voir</button><button class="d" data-pr="${i}">Retirer</button></div></div>`).join('')}
+$('pajout').onclick=()=>$('pf').click();
+$('pf').onchange=async e=>{const L=[...e.target.files],c=cur,dossier=cle,net=id&&!dirty;e.target.value='';if(!L.length||!c)return;$('pajout').disabled=true;let n=0,err='';
+ for(const f of L){say(`Préparation de « ${f.name} »…`);
+  try{if(f.size>30e6)throw Error('Ce fichier dépasse 30 Mo.');if(!/^(application\/pdf|image\/(jpeg|png|webp))$/.test(f.type))throw Error('Choisis un PDF ou une photo (JPG, PNG).');
+   const {b,pages}=await portrait(f),ref=`${dossier}/${crypto.randomUUID()}.pdf`,{error}=await SB.storage.from('da-pieces').upload(ref,b,{contentType:'application/pdf'});
+   if(error){console.warn(error);throw Error("L'envoi n'a pas abouti. Vérifie ta connexion puis réessaie.")}
+   PJ.set(ref,b);c.pieces=[...(c.pieces||[]),{id:ref,nom:f.name.slice(0,120),pages,impr:true}];n++;if(cur===c){dirty=true;pieces()}}
+  catch(x){err=`${f.name} : ${x.message}`}}
+ $('pajout').disabled=false;if(cur!==c)return;const garde=n&&net&&await save();
+ if(err)say(err,1);else if(n&&garde)say(n>1?`${n} documents joints et enregistrés.`:'Document joint et enregistré.');else if(n&&!net)say('Document joint. Enregistre la demande pour le garder.')};
+$('pieces').onchange=e=>{const i=e.target.dataset.pi;if(i!==undefined){cur.pieces[i].impr=e.target.checked;dirty=true}};
+$('pieces').onclick=e=>{const {pv,pr}=e.target.dataset;if(pr!==undefined){cur.pieces.splice(+pr,1);dirty=true;pieces();say('Document retiré. Enregistre la demande pour confirmer.')}else if(pv!==undefined){const p=cur.pieces[pv];montrer(p.nom,()=>lirePiece(p),()=>'')}};
 const note=(t,e)=>{say(t,e);$('dm').textContent=t};
 const dl={save({filename,data}){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
 async function sortir(make,ext,type,trace,ok){
  if((dirty||!cur.numero)&&!(await save())){$('dm').textContent=$('msg').textContent;return}const cx=cur;
- try{const b=await make(cur);await dl.save({filename:nom(ext),data:new Blob([b],{type})});if(cur===cx&&await save(trace))note(ok)}catch(e){note("Le téléchargement n'a pas abouti.",1)}}
+ try{const b=await make(cur);await dl.save({filename:nom(ext),data:new Blob([b],{type})});if(cur===cx&&await save(trace))note(ok)}catch(e){note(/document|module/.test(e.message)?e.message:"Le téléchargement n'a pas abouti.",1)}}
 $('xl').onclick=()=>sortir(excel,'xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Formulaire Excel téléchargé','Fichier Excel prêt.');
-$('pdf').onclick=$('pdf2').onclick=()=>sortir(pdf,'pdf','application/pdf','PDF téléchargé',"PDF prêt. Ouvre-le puis choisis Imprimer.");
+$('pdf').onclick=$('pdf2').onclick=()=>sortir(complet,'pdf','application/pdf','PDF téléchargé',"PDF prêt. Ouvre-le puis choisis Imprimer.");
 let vu=0;$('shut').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{vu++;$('pages').replaceChildren()};
-$('see').onclick=async()=>{const v=++vu;$('pages').replaceChildren();$('dm').textContent="Préparation de l'aperçu…";$('dlg').showModal();
- try{const doc=await pdfjsLib.getDocument({data:pdf(cur)}).promise;
-  for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i),V=p.getViewport({scale:2.2}),c=document.createElement('canvas');c.width=V.width;c.height=V.height;c.setAttribute('role','img');c.setAttribute('aria-label',`Page ${i} sur ${doc.numPages}`);await p.render({canvasContext:c.getContext('2d'),viewport:V}).promise;if(v!==vu)return;$('pages').append(c)}
+async function montrer(titre,lire,fin){const v=++vu;$('dt').textContent=titre;$('pdf2').hidden=titre!==APERCU;$('pages').replaceChildren();$('dm').textContent="Préparation de l'aperçu…";$('dlg').showModal();
+ try{const doc=await pdfjsLib.getDocument({data:await lire()}).promise;
+  for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i),b=p.getViewport({scale:1}),V=p.getViewport({scale:1850/Math.max(b.width,b.height)}),c=document.createElement('canvas');c.width=V.width;c.height=V.height;if(V.height>V.width)c.className='po';c.setAttribute('role','img');c.setAttribute('aria-label',`Page ${i} sur ${doc.numPages}`);await p.render({canvasContext:c.getContext('2d'),viewport:V}).promise;if(v!==vu)return;$('pages').append(c)}
+  $('dm').textContent=fin()}catch(e){if(v===vu)$('dm').textContent=/document|module/.test(e.message)?e.message:"L'aperçu ne s'affiche pas ici. Tu peux télécharger le PDF."}}
+const APERCU='Aperçu de la demande';
+$('see').onclick=()=>montrer(APERCU,()=>complet(cur),()=>{
   const cite=cur.fourn?[]:[...new Set(cur.lignes.map(l=>(l.four||'').trim()).filter(x=>x.length>2&&(cur.obs+' '+cur.objet).toLowerCase().includes(x.toLowerCase())))];
-  $('dm').textContent=cite.length?`Attention : ${cite.join(' et ')} apparaît encore dans l'objet ou les observations. Déplace ce texte dans les notes internes.`:cur.numero?"Pour imprimer : télécharge le PDF, ouvre-le, puis choisis Imprimer.":"Le numéro s'ajoutera quand tu enregistreras ou téléchargeras la demande.";
- }catch(e){if(v===vu)$('dm').textContent="L'aperçu ne s'affiche pas ici. Tu peux télécharger le PDF."}};
+  if(cite.length)return `Attention : ${cite.join(' et ')} apparaît encore dans l'objet ou les observations. Déplace ce texte dans les notes internes.`;
+  if(!cur.fourn&&cur.pieces?.some(p=>p.impr))return "Le document joint sera imprimé : il montre le nom du fournisseur. Pour ne pas l'imprimer, décoche-le dans la demande.";
+  return cur.numero?"Pour imprimer : télécharge le PDF, ouvre-le, puis choisis Imprimer.":"Le numéro s'ajoutera quand tu enregistreras ou téléchargeras la demande."});
 $('reg').onclick=async()=>{
  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Registre des DA',{views:[{state:'frozen',ySplit:1}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
  ws.columns=[['Numéro',15],['Créée le',12],['Société',26],['Objet',50],['Type',12],['Fournisseurs (interne)',34],['Statut',20],['Réf. service achats',20],['Code projet',36],['Total TTC',15]].map(([header,width])=>({header,width}));
@@ -362,7 +402,7 @@ async function lireComptes(){const [{data,error},R]=await Promise.all([SB.from('
  const av=$('actu').value;$('actu').innerHTML='<option value="">Tout le monde</option>'+data.map(u=>`<option value="${esc(u.user_id)}">${esc(u.nom)}</option>`).join('');$('actu').value=data.some(u=>u.user_id===av)?av:'';activite();
  $('ulist').innerHTML=data.map(u=>`<div class="u"><div><b>${esc(u.nom)}</b><small>${esc(u.email)} · ${u.role==='admin'?'Administrateur':'Utilisateur'}${u.actif?'':' · accès coupé'}</small>${res(u.user_id)}</div>${u.user_id===uid?`<div class="row"><small>Ton compte</small><button data-a="voir" data-u="${esc(u.user_id)}">Activité</button></div>`:`<div class="row"><button data-a="voir" data-u="${esc(u.user_id)}">Activité</button><button data-a="role" data-u="${esc(u.user_id)}">${u.role==='admin'?'Rendre utilisateur':'Rendre administrateur'}</button><button data-a="mdp" data-u="${esc(u.user_id)}">Nouveau mot de passe</button><button class="${u.actif?'d':''}" data-a="actif" data-u="${esc(u.user_id)}">${u.actif?"Couper l'accès":"Rétablir l'accès"}</button></div>`}</div>`).join('')}
 // Même mode d'emploi dans le mail et dans l'application
-const TUTO=["Clique sur « Nouvelle demande », puis choisis une catégorie : Ordinateurs, Imprimantes, Badges…","Clique sur « Reprendre » à côté d'une ancienne demande pour la réutiliser, ou sur « Commencer une demande vide ».","Remplis l'objet, les articles et les quantités, puis clique sur « Enregistrer ». Le numéro se donne tout seul.","Clique sur « Télécharger le PDF », imprime-le et fais-le signer. Le fournisseur ne s'imprime pas, sauf si tu coches la case prévue.","Après l'envoi au service achats, ouvre la demande, change son statut, puis enregistre."];
+const TUTO=["Clique sur « Nouvelle demande », puis choisis une catégorie : Ordinateurs, Imprimantes, Badges…","Clique sur « Reprendre » à côté d'une ancienne demande pour la réutiliser, ou sur « Commencer une demande vide ».","Remplis l'objet, les articles et les quantités, puis clique sur « Enregistrer ». Le numéro se donne tout seul.","Clique sur « Télécharger le PDF », imprime-le et fais-le signer. Le fournisseur ne s'imprime pas, sauf si tu coches la case prévue.","Pour joindre une facture ou un devis, clique sur « Joindre une facture ou un devis ». Ses pages sortent à la suite de la demande, sauf si tu décoches la case.","Après l'envoi au service achats, ouvre la demande, change son statut, puis enregistre."];
 $('al').innerHTML=TUTO.map(t=>`<li>${esc(t)}</li>`).join('');$('aid').onclick=()=>$('aide').showModal();$('ashut').onclick=()=>$('aide').close();
 function donner(nom,email,m){$('mdp').textContent=`Bonjour ${nom},\n\nVoici ton accès à l'application des demandes d'achat :\nAdresse : ${location.origin+location.pathname}\nMail : ${email}\nMot de passe provisoire : ${m}\n\nTu choisiras ton propre mot de passe à la première connexion.\n\nMode d'emploi :\n${TUTO.map((t,i)=>i+1+'. '+t).join('\n')}`;
  $('umel').href=`mailto:${encodeURIComponent(email).replace('%40','@')}?subject=${encodeURIComponent("Ton accès à l'application des demandes d'achat")}&body=${encodeURIComponent($('mdp').textContent.replace(/\n/g,'\r\n'))}`;$('mdp').hidden=$('ucopy').hidden=$('umel').hidden=false}
