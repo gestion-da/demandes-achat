@@ -267,7 +267,7 @@ async function excel(d){
  const t=tot(d),e=r-1,tv=d.lignes.map((l,i)=>n(l.tva)?`I${15+i}*${n(l.tva)}/100`:'').filter(Boolean).join('+');
  [['TOTAL HT',{formula:`SUM(I15:I${e})`,result:t.h}],['TOTAL TTC',{formula:`I${r}${tv?'+'+tv:''}`,result:t.c}]].forEach(([a,v])=>{put(`B${r}:H${r}`,a,{b:1,h:'right'});put('I'+r,px?v:'',{b:1,h:'right',z:12,c:'FFFF0000',n:N});put(`J${r}:K${r}`,'',{fill:'FF000000'});ws.getRow(r).height=18;r++});
  r++;put(`B${r}:K${r}`,'OBSERVATIONS PARTICULIERES',{b:1,h:'center',m:1});r++;put(`B${r}:K${r}`,d.obs||'',{m:1});ws.getRow(r).height=Math.max(50,15*(d.obs||'').split('\n').reduce((a,x)=>a+Math.ceil((x.length||1)/150),0));
- r+=2;put(`B${r}:D${r}`,'SIGNATURE DP OU RESPONSABLE N+1',{h:'center'});put(`F${r}:K${r}`,'SIGNATURE DIRECTION',{h:'center'});r++;put(`B${r}:D${r}`,'');put(`F${r}:K${r}`,'');ws.getRow(r).height=70;ws.pageSetup.printArea=`A1:K${r}`;
+ r+=2;put(`B${r}:D${r}`,'SIGNATURE DPU DEMANDEUR',{h:'center'});put('E'+r,'SIGNATURE DSI',{h:'center'});put(`F${r}:K${r}`,'SIGNATURE CHEF SECTEUR',{h:'center'});r++;put(`B${r}:D${r}`,'');put('E'+r,'');put(`F${r}:K${r}`,'');ws.getRow(r).height=70;ws.pageSetup.printArea=`A1:K${r}`;
  return wb.xlsx.writeBuffer();
 }
 window.daExcel=excel;
@@ -294,7 +294,7 @@ function pdf(d){
  let ob=wrap(d.obs||'',W,8.5),first=true;
  do{const need=6+Math.max(12,Math.min(ob.length,6)*lh(8.5)+3);if(y+need>B)page();const m=Math.max(1,Math.floor((B-y-9)/lh(8.5))),part=ob.splice(0,m),H=Math.max(12,part.length*lh(8.5)+3);
   cell(X,W,6,'OBSERVATIONS PARTICULIERES'+(first?'':' (suite)'),{b:1,h:'center',lw:.5});y+=6;cell(X,W,H,part.join('\n'),{lw:.5,top:1});y+=H;first=false}while(ob.length);
- y+=3;if(y+26>B)page();cell(X,131,6,'SIGNATURE DP OU RESPONSABLE N+1',{h:'center'});cell(X+175,102,6,'SIGNATURE DIRECTION',{h:'center'});y+=6;cell(X,131,20,'');cell(X+175,102,20,'');
+ y+=3;if(y+26>B)page();[[0,131,'SIGNATURE DPU DEMANDEUR'],[131,44,'SIGNATURE DSI'],[175,102,'SIGNATURE CHEF SECTEUR']].forEach(([a,l,t])=>{cell(X+a,l,6,t,{h:'center'});y+=6;cell(X+a,l,20,'');y-=6});
  const N=o.getNumberOfPages();if(N>1)for(let i=1;i<=N;i++){o.setPage(i);o.setFont('helvetica','normal');o.setFontSize(8);o.setTextColor('#000000');o.text(`${cl(d.numero)}  page ${i} / ${N}`,X+W,206,{align:'right'})}
  return o.output('arraybuffer');
 }
