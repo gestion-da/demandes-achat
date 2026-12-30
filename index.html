@@ -45,7 +45,8 @@ fieldset{border:0;padding:20px 0 0;margin:0}#kpi{display:flex;flex-wrap:wrap;gap
 .imp{background:var(--soft);border:2px dashed var(--acc);border-radius:10px;padding:16px;margin-top:22px}.imp p{margin:0 0 10px}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font:600 18px Outfit,sans-serif;min-height:44px;padding-top:8px}
 dialog{width:min(1180px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);padding:0 16px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:rgb(0 0 0/.55)}
-.bt{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#241a12);font-weight:600;text-decoration:none}#aide ol{margin:0;padding-left:22px;max-width:65ch}#aide li{margin:0 0 12px}
+.bt{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#241a12);font-weight:600;text-decoration:none}#actl{list-style:none;margin:12px 0;padding:0}#actl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line)}#actl time,#actl small{color:var(--mut);font-size:14px}#actl small{display:block}
+#aide ol{margin:0;padding-left:22px;max-width:65ch}#aide li{margin:0 0 12px}
 .dh{position:sticky;top:0;background:var(--bg);justify-content:space-between;padding:12px 0;z-index:1}.dh h2{margin:0}#dm{margin:0 0 10px;color:var(--mut);font-size:15px}#pages{overflow-x:auto}#pages canvas{display:block;width:100%;min-width:640px;height:auto;border:1px solid var(--line);margin-bottom:12px;background:#fff}
 .simple .px{display:none}
 #login{max-width:940px;margin:6vh auto 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}#lf{display:grid;gap:14px}#ill{width:100%;height:auto;display:block}#login h2{margin:0}#login p{margin:0;color:var(--mut)}#login .e{color:var(--bad)}
@@ -53,6 +54,16 @@ header button{font-size:15px}.pl{color:var(--ink)}.u{background:var(--soft);bord
 .tc{display:flex;flex-wrap:wrap;gap:8px}.tc button{border-radius:999px}.tc button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#241a12)}
 .hd{background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}.hd small{display:block;color:var(--mut);font-size:14px}.hd ul{margin:6px 0 0;padding-left:18px;font-size:15px}
 .ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0 24px;color:var(--ink);font-size:16px;cursor:pointer}.ck input{flex:none;min-height:0;width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc)}.ck small{display:block;color:var(--mut);font-size:14px;margin:0}
+@media(max-width:640px){
+.w{padding:12px 14px}header .w{gap:10px}header img{height:36px;padding:4px 8px}h1{font-size:21px;flex:1 1 0}
+#top{width:100%;gap:8px}#top #who{display:none}#top button{flex:1 1 auto;padding:8px 10px;font-size:14px}#top #new{order:-1;flex:1 0 100%;font-size:16px}
+#kpi{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px}#kpi b{font-size:20px}
+.c,.hd{grid-template-columns:minmax(0,1fr)}.c b.t,.c .m{font-size:17px}.c .m{margin-top:4px}.hd button{width:100%;margin-top:6px}
+#edit>.row+*{margin-top:12px}#edit fieldset{padding-top:26px}
+.l label{grid-column:span 12}.l .s,.l .x,.l .tot{grid-column:span 6}
+.bar{position:static;display:grid;grid-template-columns:1fr 1fr}.bar button{padding:8px}.bar #save{grid-column:1/-1}
+#actl li{grid-template-columns:minmax(0,1fr)}.u .row{width:100%}.u .row button{flex:1 1 auto;padding:8px 10px;font-size:15px}
+}
 [hidden]{display:none!important}
 @media(max-width:700px){.l{grid-template-columns:repeat(2,minmax(0,1fr))}.l label{grid-column:1/-1}.l .s,.l .x,.l .tot{grid-column:span 1}h1{font-size:25px}.bar{position:static}#login{grid-template-columns:1fr;gap:18px;margin-top:0;max-width:400px}#ill{width:min(230px,62vw);margin:auto}}
 </style></head><body>
@@ -107,6 +118,7 @@ header button{font-size:15px}.pl{color:var(--ink)}.u{background:var(--soft);bord
  <button id="uadd" class="p" style="margin-top:12px">Créer le compte</button></form>
  <div id="mdp" role="status" hidden></div><div class="row" style="margin-top:10px"><a id="umel" class="bt" hidden>Envoyer par mail</a><button id="ucopy" hidden>Copier le message</button></div>
  <h2>Comptes</h2><div id="ulist"></div>
+ <h2 id="acth">Activité</h2><label style="max-width:360px">Personne<select id="actu"></select></label><ul id="actl"></ul><button id="actp" hidden>Voir la suite</button>
 </section>
 <section id="edit" hidden>
  <div class="row"><button id="back">Retour à la liste</button></div>
@@ -134,7 +146,7 @@ header button{font-size:15px}.pl{color:var(--ink)}.u{background:var(--soft);bord
  <details><summary>Historique de la demande</summary><ul id="hist"></ul></details>
  <div class="bar row"><button id="save" class="p">Enregistrer</button><button id="see">Aperçu</button><button id="pdf">Télécharger le PDF</button><button id="xl">Télécharger l'Excel</button><button id="mail">Copier le texte du mail</button><button id="dup">Dupliquer</button></div>
 </section></main>
-<dialog id="aide" aria-labelledby="at" style="width:min(720px,calc(100vw - 16px))"><div class="row dh"><h2 id="at">Mode d'emploi</h2><button id="ashut">Fermer</button></div><ol id="al"></ol></dialog>
+<dialog id="aide" aria-labelledby="at" style="width:min(720px,calc(100vw - 16px))"><div class="row dh"><h2 id="at">Mode d'emploi</h2><button id="ashut">Fermer</button></div><ol id="al"></ol><p style="color:var(--mut);font-size:14px">Les connexions et les actions sur les demandes sont enregistrées. Les administrateurs peuvent les consulter.</p></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="row dh"><h2 id="dt">Aperçu de la demande</h2><div class="row"><button id="pdf2" class="p">Télécharger le PDF</button><button id="shut">Fermer</button></div></div><p id="dm" role="status"></p><div id="pages"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
@@ -327,7 +339,7 @@ async function entrer(user){
  if(!p.data||!p.data.actif)return arret('Accès non autorisé',"Ce compte n'a pas accès à l'application. Vois avec l'administrateur.");
  if((user.user_metadata||{}).mdp_provisoire===true)return ecran({etape:'nouveau',titre:'Choisis ton mot de passe',texte:'Celui que tu as reçu est provisoire. Le nouveau doit avoir au moins 10 caractères, avec des lettres et des chiffres.'});
  if(!await societes())return arret('Connexion impossible',"Le serveur n'a pas répondu. Recharge la page.");
- uid=user.id;moi=p.data.nom;$('who').textContent=moi;$('gens').hidden=p.data.role!=='admin';$('pass').value=$('n1').value=$('n2').value='';$('login').hidden=true;$('top').hidden=false;$('list').hidden=false;say('Chargement…');await charger()}
+ uid=user.id;moi=p.data.nom;$('who').textContent=moi;$('gens').hidden=p.data.role!=='admin';$('pass').value=$('n1').value=$('n2').value='';$('login').hidden=true;$('top').hidden=false;$('list').hidden=false;say('Chargement…');SB.rpc('da_connexion').then(x=>{if(x.error)console.warn(x.error)});await charger()}
 $('login').onsubmit=async e=>{e.preventDefault();const err=t=>{$('le').textContent=t};err('');$('go').disabled=true;
  try{
   if(etape==='mdp'){const email=$('email').value.trim().toLowerCase(),password=$('pass').value;if(!email||!password)return err('Entre ton adresse mail et ton mot de passe.');
@@ -344,8 +356,11 @@ let comptes=[];
 const hasard=n=>{const a=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
 const genMdp=()=>{const l='abcdefghijkmnpqrstuvwxyz',M='ABCDEFGHJKLMNPQRSTUVWXYZ',c='23456789',u=x=>x[hasard(x.length)];return[0,1,2].map(()=>u(M)+u(l)+u(c)+u(l+M+c)).join('-')};
 async function appel(body){const {data,error}=await SB.functions.invoke('comptes',{body});if(error){let m='';try{m=(await error.context.json()).error}catch(e){}throw Error(m||"L'opération n'a pas abouti. Réessaie.")}return data}
-async function lireComptes(){const {data,error}=await SB.from('da_profils').select('user_id,nom,email,role,actif').order('nom');if(error)return say('Impossible de lire les comptes. Réessaie.',1);comptes=data;
- $('ulist').innerHTML=data.map(u=>`<div class="u"><div><b>${esc(u.nom)}</b><small>${esc(u.email)} · ${u.role==='admin'?'Administrateur':'Utilisateur'}${u.actif?'':' · accès coupé'}</small></div>${u.user_id===uid?'<small>Ton compte</small>':`<div class="row"><button data-a="role" data-u="${esc(u.user_id)}">${u.role==='admin'?'Rendre utilisateur':'Rendre administrateur'}</button><button data-a="mdp" data-u="${esc(u.user_id)}">Nouveau mot de passe</button><button class="${u.actif?'d':''}" data-a="actif" data-u="${esc(u.user_id)}">${u.actif?"Couper l'accès":"Rétablir l'accès"}</button></div>`}</div>`).join('')}
+const qd=x=>new Date(x).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
+async function lireComptes(){const [{data,error},R]=await Promise.all([SB.from('da_profils').select('user_id,nom,email,role,actif').order('nom'),SB.from('da_activite_resume').select('user_id,connexion,derniere,creees')]);if(error)return say('Impossible de lire les comptes. Réessaie.',1);comptes=data;
+ const res=u=>{const a=(R.data||[]).find(x=>x.user_id===u);return a?`<small>${a.connexion?'Dernière connexion : '+qd(a.connexion):'Dernière action : '+qd(a.derniere)} · ${a.creees} demande${a.creees>1?'s':''} créée${a.creees>1?'s':''}</small>`:R.error?'':'<small>Pas encore connecté</small>'};
+ const av=$('actu').value;$('actu').innerHTML='<option value="">Tout le monde</option>'+data.map(u=>`<option value="${esc(u.user_id)}">${esc(u.nom)}</option>`).join('');$('actu').value=data.some(u=>u.user_id===av)?av:'';activite();
+ $('ulist').innerHTML=data.map(u=>`<div class="u"><div><b>${esc(u.nom)}</b><small>${esc(u.email)} · ${u.role==='admin'?'Administrateur':'Utilisateur'}${u.actif?'':' · accès coupé'}</small>${res(u.user_id)}</div>${u.user_id===uid?`<div class="row"><small>Ton compte</small><button data-a="voir" data-u="${esc(u.user_id)}">Activité</button></div>`:`<div class="row"><button data-a="voir" data-u="${esc(u.user_id)}">Activité</button><button data-a="role" data-u="${esc(u.user_id)}">${u.role==='admin'?'Rendre utilisateur':'Rendre administrateur'}</button><button data-a="mdp" data-u="${esc(u.user_id)}">Nouveau mot de passe</button><button class="${u.actif?'d':''}" data-a="actif" data-u="${esc(u.user_id)}">${u.actif?"Couper l'accès":"Rétablir l'accès"}</button></div>`}</div>`).join('')}
 // Même mode d'emploi dans le mail et dans l'application
 const TUTO=["Clique sur « Nouvelle demande », puis choisis une catégorie : Ordinateurs, Imprimantes, Badges…","Clique sur « Reprendre » à côté d'une ancienne demande pour la réutiliser, ou sur « Commencer une demande vide ».","Remplis l'objet, les articles et les quantités, puis clique sur « Enregistrer ». Le numéro se donne tout seul.","Clique sur « Télécharger le PDF », imprime-le et fais-le signer. Le fournisseur ne s'imprime pas, sauf si tu coches la case prévue.","Après l'envoi au service achats, ouvre la demande, change son statut, puis enregistre."];
 $('al').innerHTML=TUTO.map(t=>`<li>${esc(t)}</li>`).join('');$('aid').onclick=()=>$('aide').showModal();$('ashut').onclick=()=>$('aide').close();
@@ -361,10 +376,19 @@ $('ucopy').onclick=async()=>{try{await navigator.clipboard.writeText($('mdp').te
 $('uf').onsubmit=async e=>{e.preventDefault();const nom=$('unom').value.trim(),email=$('umail').value.trim().toLowerCase(),m=genMdp();$('uadd').disabled=true;cacher();
  try{await appel({action:'creer',nom,email,role:$('urole').value,mot_de_passe:m});$('uf').reset();donner(nom,email,m);say('Compte créé. Copie le message : le mot de passe ne sera plus affiché.');await lireComptes()}catch(x){say(x.message,1)}finally{$('uadd').disabled=false}};
 $('ulist').onclick=async e=>{const b=e.target.closest('button'),u=b&&comptes.find(x=>x.user_id===b.dataset.u);if(!u)return;const a=b.dataset.a;
+ if(a==='voir'){$('actu').value=u.user_id;await activite();$('acth').scrollIntoView();return}
  if(!confirm(a==='mdp'?`Donner un nouveau mot de passe à ${u.nom} ? L'ancien ne marchera plus.`:a==='actif'?(u.actif?`Couper l'accès de ${u.nom} ?`:`Rétablir l'accès de ${u.nom} ?`):u.role==='admin'?`${u.nom} ne pourra plus gérer les comptes. Continuer ?`:`${u.nom} pourra créer et couper des comptes. Continuer ?`))return;
  b.disabled=true;cacher();
  try{if(a==='mdp'){const m=genMdp();await appel({action:'mot_de_passe',user_id:u.user_id,mot_de_passe:m});donner(u.nom,u.email,m);say('Nouveau mot de passe prêt. Copie le message : il ne sera plus affiché.');scrollTo(0,0)}
   else{await appel({action:'modifier',user_id:u.user_id,role:a==='role'?(u.role==='admin'?'membre':'admin'):u.role,actif:a==='actif'?!u.actif:u.actif});say('Compte modifié.')}await lireComptes()}catch(x){say(x.message,1);b.disabled=false}};
+// Journal : les lignes viennent de la base, 50 à la fois
+let actN=0,actV=0;
+async function activite(suite){const v=++actV,qui=$('actu').value;if(!suite)actN=0;
+ let q=SB.from('da_activite').select('quand,user_id,action,numero').order('id',{ascending:false}).range(actN,actN+50);if(qui)q=q.eq('user_id',qui);
+ const {data,error}=await q;if(v!==actV)return;if(error){$('actl').innerHTML="<li>Impossible de lire l'activité. Réessaie.</li>";$('actp').hidden=true;return}
+ const h=data.slice(0,50).map(x=>{const d=x.numero&&docs.find(d=>d.numero===x.numero),u=comptes.find(c=>c.user_id===x.user_id);return `<li><time>${qd(x.quand)}</time><div>${qui?'':`<b>${esc(u?u.nom:'Compte supprimé')}</b> · `}${esc(x.action)}${x.numero?`<small>${esc(x.numero)}${d?' · '+esc(d.objet):''}</small>`:''}</div></li>`}).join('');
+ if(suite)$('actl').insertAdjacentHTML('beforeend',h);else $('actl').innerHTML=h||'<li>Aucune activité pour le moment.</li>';actN+=50;$('actp').hidden=data.length<51}
+$('actu').onchange=()=>activite();$('actp').onclick=()=>activite(true);
 async function sortie(){if(cur&&dirty&&!confirm("Cette demande n'est pas enregistrée. Quitter quand même ?"))return;dirty=false;await SB.auth.signOut({scope:'local'});location.reload()}
 $('out').onclick=$('quit').onclick=sortie;
 (async()=>{const {data}=await SB.auth.getSession();if(!data.session)return ecran();
