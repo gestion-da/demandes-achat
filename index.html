@@ -175,7 +175,7 @@ const f=v=>Math.round(v).toLocaleString('fr-FR')+' F';
 const tot=d=>{let h=0,t=0;for(const l of d.lignes||[]){const x=n(l.qte)*n(l.pu);h+=x;t+=x*n(l.tva)/100}return{h,t,c:h+t}};
 const vide=()=>({type:'simple',societe:Object.keys(LG)[0]||'',objet:'',numero:'',refachat:'',hist:[],statut:'Brouillon',chantier:'',code:'',demandeur:'',fonction:'',retour:'',livraison:'',obs:'',notes:'',cat:'',fourn:false,pieces:[],lignes:[{des:'',spec:'',four:'',qte:'1',unite:'u',pu:'',tva:'18'}],...MOD});
 // Clé publique : les droits sont contrôlés par la base, pas par cette page
-const SB=supabase.createClient('https://kfvewqkundermwuolbnk.supabase.co','sb_publishable_JzS1PtkQn6X7RAWsuPYhPg_jbzoioMC',{auth:{persistSession:true,autoRefreshToken:true,storageKey:'demandes_achat_session'}});
+const SB=supabase.createClient('https://jhqfjnstbaijmvdjwykn.supabase.co','sb_publishable_TbA-DiTq7Q1nG2GSdyikwg_eLflWlXg',{auth:{persistSession:true,autoRefreshToken:true,storageKey:'demandes_achat_session_2'}});
 let moi='',ver=0,cle='';
 let docs=[],cur=null,id=null,dirty=false,arm=0,loaded=false,busy=false;
 const say=(t,e)=>{$('msg').textContent=t;$('msg').className=e?'e':''};
